@@ -172,5 +172,5 @@ graph TD
     T --> CA[LAT, LON and Geodesic Height]
     CA --> BA[Process Corrected Mode C]
     BA --> CB[Utilize conversion for height is FL>=60 and BP<=1013.3]
-    BA --> BB[End]
+    CB --> BB[End]
 ```
