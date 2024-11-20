@@ -15,6 +15,39 @@ What is the process followed when decoding the asterix binary file?
 
 
 The creation of each message048 is done through the methods of the message048 class. All the fields are created as public attributes so they can later be accessed easily when creating the CSV.
+
+graph TD
+    A[Start] --> B[Read ASTERIX file]
+    B --> C[Initialize message counter k = 0]
+    C --> D{End of file?}
+    D -->|No| E[Read message length]
+    E --> F[Extract FSPEC]
+    F --> G[Extract message bytes]
+    G --> H[Create message048 object]
+    H --> I[Decode data items]
+    I --> J[Add message to itemList]
+    J --> K[Increment k]
+    K --> L[Move to next message]
+    L --> D
+    D -->|Yes| M[Return itemList]
+    M --> N[End]
+
+    subgraph "Decode data items"
+    I1[Decode Data Source Identifier]
+    I2[Decode Time of Day]
+    I3[Decode Target Report Descriptor]
+    I4[Decode Measured Position]
+    I5[Decode Mode-3/A Code]
+    I6[Decode Flight Level]
+    I7[Decode Aircraft Address]
+    I8[Decode Aircraft Identification]
+    I9[Decode BDS Register Data]
+    I10[Decode Track Number]
+    I11[Decode Calculated Position]
+    I12[Decode Calculated Track Velocity]
+    I13[Decode Track Status]
+    I14[Decode Other Data Items]
+    end
 1. All fields are initially set to "N/A" values
      - This prevents field being "NULL" if they are not present in a message
 2. By converting the FSPEC octets to binary arrays, the program checks each position of these arrays in order to see which data items are present in the message
