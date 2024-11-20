@@ -24,6 +24,8 @@ The creation of each message048 is done through the methods of the message048 cl
 
 4. After each data item, the code adds up the used octets in order to keep count of where it should decode next
 
+5. Flowchart for separating individual messages in the ASTERIX file:
+
 ```mermaid
 graph TD
     A[Start] --> B[Read all bytes from file]
