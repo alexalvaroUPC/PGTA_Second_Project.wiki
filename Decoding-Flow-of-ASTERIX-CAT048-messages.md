@@ -113,49 +113,63 @@ graph TD
     ZN --> |BDS 5.0| ZP[Decode BDS 5.0 message: Roll Angle status and value, True Track Angle status and value, GS status and value, Track Angle Rate status and value, TAS status and value]
     ZN --> |BDS 6.0| ZQ[Decode BDS 6.0 message: Magnetic Heading status and value, IAS status and value, Mach number status and value, Barometric Altitude status and value, Inertial Vertical Velocity status and value]
     Y -->|No| AA{FSPEC2 bit 3 set?}
-    ZN --> AA
+    ZN --> |BDS message != 4.0, 5.0 or 6.0| AA
     ZO --> AA
     ZP --> AA
     ZQ --> AA
     AA -->|Yes| AB[Process Track Number: 2 octets]
+    AB --> ZR[Extract Track number]
     AA -->|No| AC{FSPEC2 bit 4 set?}
-    AB --> AC
-    AC -->|Yes| AD[Process Calculated Position]
+    ZR --> AC
+    AC -->|Yes| AD[Process Calculated Position in Cartesian coordinates: 4 octets]
+    AD --> ZS[X-component: 2 octets]
+    AD --> ZT[Y-component: 2 octets]
     AC -->|No| AE{FSPEC2 bit 5 set?}
-    AD --> AE
-    AE -->|Yes| AF[Process Calculated Track Velocity]
+    ZS --> AE
+    ZT --> AE
+    AE -->|Yes| AF[Process Calculated Track Velocity in Polar coordinates: 4 octets]
+    AF --> ZU[Calculated GS: 2 octets]
+    AF --> ZV[Calculated Heading: 2 octets]
     AE -->|No| AG{FSPEC2 bit 6 set?}
-    AF --> AG
-    AG -->|Yes| AH[Process Track Status]
+    ZU --> AG
+    ZV --> AG
+    AG -->|Yes| AH[Process Track Status: 2 octet messages]
+    AH --> ZW[CNF, RAD, DOU, MAH, CDM: 1 octet]
+    AH --> ZX[TRE, GHO, SUP, TCC: 1 octet]
     AG -->|No| AI{FSPEC2 bit 7 set?}
-    AH --> AI
+    ZW --> AI
+    ZX --> AI
     AI -->|Yes| AJ[Parse FSPEC3]
     AI -->|No| T
     AJ --> AK{FSPEC3 bit 0 set?}
-    AK -->|Yes| AL[Process Track Quality]
+    AK -->|Yes| AL[Track Quality not decoded: 4 octets]
     AK -->|No| AM{FSPEC3 bit 1 set?}
     AL --> AM
-    AM -->|Yes| AN[Process Warning/Error Conditions]
+    AM -->|Yes| AN[Warning/Error Conditions not decoded: 1+ octets]
     AM -->|No| AO{FSPEC3 bit 2 set?}
     AN --> AO
-    AO -->|Yes| AP[Process Mode-3/A Code Confidence Indicator]
+    AO -->|Yes| AP[Mode-3/A Code Confidence Indicator not decoded: 2 octets]
     AO -->|No| AQ{FSPEC3 bit 3 set?}
     AP --> AQ
-    AQ -->|Yes| AR[Process Mode-C Code and Confidence Indicator]
+    AQ -->|Yes| AR[Mode-C Code and Confidence Indicator not decoded: 4 octets]
     AQ -->|No| AS{FSPEC3 bit 4 set?}
     AR --> AS
-    AS -->|Yes| AT[Process Height Measured by 3D Radar]
+    AS -->|Yes| AT[Process Height Measured by 3D Radar: 2 octets]
+    AT --> ZY[Height measured by 3D Radar]
     AS -->|No| AU{FSPEC3 bit 5 set?}
-    AT --> AU
-    AU -->|Yes| AV[Process Radial Doppler Speed]
+    ZY --> AU
+    AU -->|Yes| AV[Radial Doppler Speed not decoded]
     AU -->|No| AW{FSPEC3 bit 6 set?}
     AV --> AW
-    AW -->|Yes| AX[Process Communications/ACAS Capability and Flight Status]
+    AW -->|Yes| AX[Process Communications/ACAS Capability and Flight Status: 2 octets]
+    AX --> ZZ[COM, STAT, SI, MSSC, ARC, AIC, B1A, B1B]
     AW -->|No| AY{FSPEC3 bit 7 set?}
-    AX --> AY
+    ZZ --> AY
     AY -->|Yes| AZ[FSPEC4 not used in this implementation]
     AY -->|No| T
     AZ --> T
-    T --> BA[Process Corrected Mode C]
+    T --> CA[LAT, LON and Geodesic Height]
+    CA --> BA[Process Corrected Mode C]
+    BA --> CB[Utilize conversion for height is FL>=60 and BP<=1013.3]
     BA --> BB[End]
 ```
