@@ -60,46 +60,64 @@ graph TD
     A[Start] --> B[Initialize variables]
     B --> C[Parse FSPEC1]
     C --> D{FSPEC1 bit 0 set?}
-    D -->|Yes| E[Process Data Source Identifier]
-    E --> ZA[SIC]
-    E --> ZB[SAC]
+    D -->|Yes| E[Process Data Source Identifier: 2 octets]
+    E --> ZA[SIC: 1 octet]
+    E --> ZB[SAC: 1 octet]
     D -->|No| F{FSPEC1 bit 1 set?}
-    E --> F
-    F -->|Yes| G[Process Time of Day]
+    ZA --> F
+    ZB --> F
+    F -->|Yes| G[Process Time of Day: 3 octets]
     G --> ZC[Time in seconds]
     G --> ZD[time in HH:MM:SS]
     F -->|No| H{FSPEC1 bit 2 set?}
-    G --> H
-    H -->|Yes| I[Process Target Report Properties]
+    ZC --> H
+    ZD --> H
+    H -->|Yes| I[Process Target Report Properties: 1+ octets]
     I --> ZE[First octet: TYP, SIM, RDP, SPI, RAB, FX]
     ZE --> |FX = 1| ZF[Second octet: TST, ERR, XPP, ME, MI, FOE/FRI]
     H -->|No| J{FSPEC1 bit 3 set?}
-    I --> J
-    J -->|Yes| K[Process Measured Position]
+    ZE --> |FX = 0| J
+    ZF --> J
+    J -->|Yes| K[Process Measured Position: 4 octets]
+    K --> ZG[RHO coordinate: 2 octets]
+    K --> ZH[THETA coordinate: 2 octets]
     J -->|No| L{FSPEC1 bit 4 set?}
-    K --> L
-    L -->|Yes| M[Process Mode-3/A Code]
+    ZG --> L
+    ZH --> L
+    L -->|Yes| M[Process Mode-3/A Code: 2 octets]
+    M --> ZI[Mode 3V, Mode 3G, Mode 3L and Mode 3Squawk]
     L -->|No| N{FSPEC1 bit 5 set?}
-    M --> N
-    N -->|Yes| O[Process Flight Level]
+    ZI --> N
+    N -->|Yes| O[Process Flight Level: 2 octets]
+    O --> ZJ[Validated or not, Garbled or not, FL]
     N -->|No| P{FSPEC1 bit 6 set?}
-    O --> P
-    P -->|Yes| Q[Process Radar Plot Characteristics]
+    ZJ --> P
+    P -->|Yes| Q[Process Radar Plot Characteristics: up to 8 consecutive messages, 1 octet each]
+    Q --> ZK[SRL, SRR, SAM, PRL, PAM, RPD, APD]
     P -->|No| R{FSPEC1 bit 7 set?}
-    Q --> R
+    ZK --> R
     R -->|Yes| S[Parse FSPEC2]
     R -->|No| T[Calculate Coordinates]
     S --> U{FSPEC2 bit 0 set?}
-    U -->|Yes| V[Process Aircraft Address]
+    U -->|Yes| V[Process Aircraft Address: 3 octets]
+    V --> ZL[Aircraft Address]
     U -->|No| W{FSPEC2 bit 1 set?}
-    V --> W
-    W -->|Yes| X[Process Aircraft ID]
+    ZL --> W
+    W -->|Yes| X[Process Aircraft ID: 6 octets]
+    X --> ZM[ASCII characters for target ID]
     W -->|No| Y{FSPEC2 bit 2 set?}
-    X --> Y
-    Y -->|Yes| Z[Process Mode S MB Data]
+    ZM --> Y
+    Y -->|Yes| Z[Process Mode S MB Data: 1 octet repetition factor, consecutive 8 octet BDS messages]
+    Z --> ZN[BDS:x.x messages: 8 octets each]
+    ZN --> |BDS 4.0| ZO[Decode BDS 4.0 message: MCP_FCU mode, status and altitude; FMS status and altitude; BP status and altitude; VNAV mode; AltHold mode; Approach Mode; Target Altitude status]
+    ZN --> |BDS 5.0| ZP[Decode BDS 5.0 message: Roll Angle status and value, True Track Angle status and value, GS status and value, Track Angle Rate status and value, TAS status and value]
+    ZN --> |BDS 6.0| ZQ[Decode BDS 6.0 message: Magnetic Heading status and value, IAS status and value, Mach number status and value, Barometric Altitude status and value, Inertial Vertical Velocity status and value]
     Y -->|No| AA{FSPEC2 bit 3 set?}
-    Z --> AA
-    AA -->|Yes| AB[Process Track Number]
+    ZN --> AA
+    ZO --> AA
+    ZP --> AA
+    ZQ --> AA
+    AA -->|Yes| AB[Process Track Number: 2 octets]
     AA -->|No| AC{FSPEC2 bit 4 set?}
     AB --> AC
     AC -->|Yes| AD[Process Calculated Position]
