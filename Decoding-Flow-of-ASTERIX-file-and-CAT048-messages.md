@@ -174,3 +174,8 @@ graph TD
     BA --> CB[Utilize conversion for height is FL>=60 and BP<=1013.3]
     CB --> BB[End]
 ```
+
+### Once everything has been decoded:
+* A CSV file with every dataitem of every message is available to be exported
+* A simulator can be accesed with functionalities detailed in the project's README
+* A datagrid view can also be created detailing the information of every message
