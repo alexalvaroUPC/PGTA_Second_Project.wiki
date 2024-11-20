@@ -71,7 +71,7 @@ graph TD
     F -->|No| H{FSPEC1 bit 2 set?}
     G --> H
     H -->|Yes| I[Process Target Report Properties]
-    H --> ZE[First octet: TYP, SIM, RDP, SPI, RAB, FX]
+    I --> ZE[First octet: TYP, SIM, RDP, SPI, RAB, FX]
     ZE --> |FX = 1| ZF[Second octet: TST, ERR, XPP, ME, MI, FOE/FRI]
     H -->|No| J{FSPEC1 bit 3 set?}
     I --> J
