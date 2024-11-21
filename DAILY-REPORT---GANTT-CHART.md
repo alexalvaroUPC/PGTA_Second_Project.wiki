@@ -197,6 +197,8 @@ Advanced simulator milestone finished
 * Repository wiki created
 * Final bugfixing
 
+### GANTT REPRESENTATION
+
 ```mermaid
 gantt
     title Project Gantt Chart
