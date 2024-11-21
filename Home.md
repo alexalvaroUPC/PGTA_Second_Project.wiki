@@ -3,4 +3,3 @@ Feel free to roam around the repo and learn more about the functionalities, deve
 ## This wiki contains the following written documentation:
 ### - Planning with dates
 ### - Flow chart explaining the decoding of CAT048 messages
-### - README detailing user guide
