@@ -197,5 +197,31 @@ Advanced simulator milestone finished
 * Repository wiki created
 * Final bugfixing
 
+```mermaid
+```mermaid
+gantt
+    title Project Gantt Chart
+    dateFormat  YYYY-MM-DD
+    section Basic Project Commits
+    Commits Added          :done, 2023-09-23, 7d
+    section Understanding Tasks
+    Tasks Defined          :done, 2023-09-30, 7d
+    section Initial Phase
+    Decoding Work          :active, 2023-10-07, 21d
+    section Initial Simulator
+    Simulator Basics       :active, 2023-10-14, 14d
+    section CSV Exportation
+    CSV Development        :active, 2023-10-14, 35d
+    section Finish Decoding
+    Decoding Finalized     :active, 2023-10-14, 35d
+    section Apply Data Filtering
+    Filtering Implemented  :active, 2023-11-04, 14d
+    section Advanced Simulator
+    Simulator Optimized    :active, 2023-11-04, 21d
+    section Final Changes
+    Final Adjustments      :done, 2023-11-18, 5d
+
+```
+
 
 
