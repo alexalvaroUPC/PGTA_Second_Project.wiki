@@ -169,8 +169,14 @@ graph TD
     AY -->|Yes| AZ[FSPEC4 not used in this implementation]
     AY -->|No| T
     AZ --> T
-    T --> CA[LAT, LON and Geodesic Height]
-    CA --> BA[Process Corrected Mode C]
+    T --> DA[Initialize geoStuff class: pass RHO, THETA and height values]
+    DA --> DB[Calculate Radar Cartesian Coordinates X, Y and Z from Radar Spherical Coordinates]
+    DA --> DC[Calculate Radar Geocentric Coordinates X, Y and Z]
+    DB --> DD[Calculate Target Geocentric Coordinates X, Y and Z]
+    DC --> DD
+    DD --> DE[Calculate Target Geodesic Coordinates LAT, LON and Height]
+    DE --> CA[LAT, LON and Geodesic Height]
+    CA --> BA[Process Corrected Mode C from Flight Level and Barometric Pressure]
     BA --> CB[Utilize conversion for height is FL>=60 and BP<=1013.3]
     CB --> BB[End]
 ```
