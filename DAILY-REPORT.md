@@ -198,7 +198,6 @@ Advanced simulator milestone finished
 * Final bugfixing
 
 ```mermaid
-```mermaid
 gantt
     title Project Gantt Chart
     dateFormat  YYYY-MM-DD
@@ -220,8 +219,6 @@ gantt
     Simulator Optimized    :active, 2023-11-04, 21d
     section Final Changes
     Final Adjustments      :done, 2023-11-18, 5d
-
-```
 
 
 
