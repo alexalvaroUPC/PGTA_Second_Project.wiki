@@ -170,7 +170,7 @@ graph TD
     AY -->|No| T
     AZ --> T
     T --> DA[Initialize geoStuff class: pass RHO, THETA and height values]
-    DA --> DB[Calculate Radar Cartesian Coordinates X, Y and Z from Radar Spherical Coordinates]
+    DA --> DB[Calculate target's coordinates in radar's cartesian system]
     DA --> DC[Calculate Radar Geocentric Coordinates X, Y and Z]
     DB --> DD[Calculate Target Geocentric Coordinates X, Y and Z]
     DC --> DD
